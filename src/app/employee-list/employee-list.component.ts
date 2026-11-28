@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
 import { EmployeeService } from '../services/employee.service';
 import { NotificationService } from '../services/notification.service';
+import { RupiahPipe } from '../shared/pipes/rupiah.pipe';
 
 type SortField = 'firstName' | 'email' | 'group' | 'basicSalary' | 'status' | 'description';
 type SortDirection = 'asc' | 'desc';
@@ -12,7 +13,7 @@ type SortDirection = 'asc' | 'desc';
 @Component({
   selector: 'app-employee-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, RupiahPipe],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.css'
 })

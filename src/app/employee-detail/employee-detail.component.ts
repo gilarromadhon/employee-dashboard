@@ -4,11 +4,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
 import { EmployeeService } from '../services/employee.service';
 import { NotificationService } from '../services/notification.service';
+import { RupiahPipe } from '../shared/pipes/rupiah.pipe';
 
 @Component({
   selector: 'app-employee-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, RupiahPipe],
   templateUrl: './employee-detail.component.html',
   styleUrl: './employee-detail.component.css'
 })

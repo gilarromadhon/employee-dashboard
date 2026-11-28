@@ -74,10 +74,6 @@
       </select>
     </div>
 
-    <p class="total-info">
-      Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
-    </p>
-
     <div class="table-wrapper">
       <table>
         <thead>
@@ -86,7 +82,7 @@
               Nama <span class="sort-icon">{{ sortIcon('firstName') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('email')">
-              Mail <span class="sort-icon">{{ sortIcon('email') }}</span>
+              Email <span class="sort-icon">{{ sortIcon('email') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('group')">
               Department <span class="sort-icon">{{ sortIcon('group') }}</span>
@@ -106,17 +102,14 @@
         <tbody>
           <tr *ngFor="let emp of pagedEmployees">
             <td>
-              <div class="name-cell">
-                <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
-                <span class="username">&#64;{{ emp.username }}</span>
-              </div>
+              <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
             </td>
             <td>{{ emp.email }}</td>
             <td>
               <span class="dept-dot" [ngClass]="statusClass(emp.group)"></span>
               {{ emp.group }}
             </td>
-            <td>{{ emp.basicSalary | number: '1.2-2' }}</td>
+            <td>{{ emp.basicSalary | rupiah }}</td>
             <td>
               <span class="badge" [ngClass]="statusClass(emp.status)">{{ emp.status }}</span>
             </td>
