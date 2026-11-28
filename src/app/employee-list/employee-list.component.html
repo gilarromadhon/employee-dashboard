@@ -1,68 +1,177 @@
-<div class="container">
-  <div class="header">
-    <h1>Employee Data</h1>
-    <div class="header-actions">
-      <input
-        type="text"
-        class="search-box"
-        placeholder="Cari nama, username, email, atau group..."
-        [(ngModel)]="searchTerm"
-        (ngModelChange)="onSearchChange()"
-      />
-      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
-      <button type="button" class="btn-logout" (click)="onLogout()">Logout</button>
+<div class="dashboard">
+  <!-- Tabs -->
+  <div class="tabs">
+    <span class="tab active">Employee List</span>
+    <span class="tab disabled" title="Belum tersedia pada skeleton ini">Organization Chart</span>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-head">
+        <span>Total Employee</span>
+        <span class="info-icon">i</span>
+      </div>
+      <div class="stat-value">{{ stats.total }}</div>
+      <div class="stat-caption">Seluruh data employee</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-head">
+        <span>Active Employee</span>
+        <span class="info-icon">i</span>
+      </div>
+      <div class="stat-value">{{ stats.active }}</div>
+      <div class="stat-caption">Status Active saat ini</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-head">
+        <span>Total Department</span>
+        <span class="info-icon">i</span>
+      </div>
+      <div class="stat-value">{{ stats.totalDepartment }}</div>
+      <div class="stat-caption">Jumlah group / department</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-head">
+        <span>Average Tenure</span>
+        <span class="info-icon">i</span>
+      </div>
+      <div class="stat-value">{{ stats.avgTenureYears }} <span class="unit">years</span></div>
+      <div class="stat-caption">Rata-rata lama bergabung</div>
     </div>
   </div>
 
-  <p class="total-info">
-    Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
-  </p>
+  <!-- List card -->
+  <div class="list-card">
+    <h1 class="list-title">Employee List</h1>
 
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Username</th>
-          <th>Nama Lengkap</th>
-          <th>Email</th>
-          <th>Tanggal Lahir</th>
-          <th>Basic Salary</th>
-          <th>Status</th>
-          <th>Group</th>
-          <th>Description</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let emp of pagedEmployees">
-          <td>{{ emp.id }}</td>
-          <td>{{ emp.username }}</td>
-          <td>{{ emp.firstName }} {{ emp.lastName }}</td>
-          <td>{{ emp.email }}</td>
-          <td>{{ emp.birthDate | date: 'dd/MM/yyyy' }}</td>
-          <td>{{ emp.basicSalary | number: '1.2-2' }}</td>
-          <td>
-            <span class="badge" [ngClass]="emp.status.toLowerCase().replace(' ', '-')">
-              {{ emp.status }}
-            </span>
-          </td>
-          <td>{{ emp.group }}</td>
-          <td>{{ emp.description | date: 'dd/MM/yyyy HH:mm' }}</td>
-          <td>
-            <a [routerLink]="['/employees', emp.id]" class="btn-detail">Detail</a>
-          </td>
-        </tr>
-        <tr *ngIf="pagedEmployees.length === 0">
-          <td colspan="10" class="empty-row">Tidak ada data ditemukan.</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" class="search-icon">
+          <path
+            d="m21 21-4.3-4.3m1.8-5.2a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <input
+          type="text"
+          placeholder="Search"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onFiltersChange()"
+        />
+      </div>
+
+      <select class="filter-select" [(ngModel)]="statusFilter" (ngModelChange)="onFiltersChange()">
+        <option value="">All Status</option>
+        <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+      </select>
+
+      <select class="filter-select" [(ngModel)]="groupFilter" (ngModelChange)="onFiltersChange()">
+        <option value="">All Department</option>
+        <option *ngFor="let g of groupOptions" [value]="g">{{ g }}</option>
+      </select>
+
+      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
+    </div>
+
+    <div class="sub-toolbar">
+      <p class="total-info">
+        Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
+      </p>
+
+      <label class="page-size">
+        Tampilkan
+        <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+        per halaman
+      </label>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" /></th>
+            <th class="sortable" (click)="toggleSort('firstName')">
+              Nama <span class="sort-icon">{{ sortIcon('firstName') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('email')">
+              Mail <span class="sort-icon">{{ sortIcon('email') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('group')">
+              Department <span class="sort-icon">{{ sortIcon('group') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('basicSalary')">
+              Basic Salary <span class="sort-icon">{{ sortIcon('basicSalary') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('status')">
+              Status <span class="sort-icon">{{ sortIcon('status') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('description')">
+              Joining <span class="sort-icon">{{ sortIcon('description') }}</span>
+            </th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of pagedEmployees">
+            <td class="col-check"><input type="checkbox" /></td>
+            <td>
+              <div class="name-cell">
+                <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
+                <span class="username">&#64;{{ emp.username }}</span>
+              </div>
+            </td>
+            <td>{{ emp.email }}</td>
+            <td>
+              <span class="dept-dot" [ngClass]="statusClass(emp.group)"></span>
+              {{ emp.group }}
+            </td>
+            <td>{{ emp.basicSalary | number: '1.2-2' }}</td>
+            <td>
+              <span class="badge" [ngClass]="statusClass(emp.status)">{{ emp.status }}</span>
+            </td>
+            <td>{{ emp.description | date: 'MMM d, y' }}</td>
+            <td>
+              <div class="row-actions">
+                <a [routerLink]="['/employees', emp.id]" class="btn-detail">Detail</a>
+                <a [routerLink]="['/employees', emp.id, 'edit']" class="btn-edit">Edit</a>
+                <button type="button" class="btn-delete" (click)="requestDelete(emp)">Delete</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="pagedEmployees.length === 0">
+            <td colspan="8" class="empty-row">Tidak ada data ditemukan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">&laquo; Prev</button>
+      <span>Halaman {{ currentPage }} / {{ totalPages }}</span>
+      <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next &raquo;</button>
+    </div>
   </div>
 
-  <div class="pagination" *ngIf="totalPages > 1">
-    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">&laquo; Prev</button>
-    <span>Halaman {{ currentPage }} / {{ totalPages }}</span>
-    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next &raquo;</button>
+  <!-- Delete confirmation modal -->
+  <div class="confirm-overlay" *ngIf="pendingDelete" (click)="cancelDelete()">
+    <div class="confirm-box" (click)="$event.stopPropagation()">
+      <h3>Hapus Employee?</h3>
+      <p>
+        Data <strong>{{ pendingDelete.firstName }} {{ pendingDelete.lastName }}</strong> akan dihapus
+        secara permanen. Tindakan ini tidak bisa dibatalkan.
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary" (click)="cancelDelete()">Batal</button>
+        <button type="button" class="btn-delete" (click)="confirmDelete()">Ya, Hapus</button>
+      </div>
+    </div>
   </div>
 </div>

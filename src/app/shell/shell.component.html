@@ -1,0 +1,57 @@
+<div class="shell">
+  <!-- Mobile top bar -->
+  <header class="mobile-topbar">
+    <div class="brand">
+      <span class="brand-icon">&#10038;</span>
+      <span class="brand-name">EmployeeApp</span>
+    </div>
+    <button type="button" class="hamburger" (click)="toggleSidebar()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Overlay for mobile drawer -->
+  <div class="overlay" *ngIf="sidebarOpen" (click)="closeSidebar()"></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="brand desktop-only">
+      <span class="brand-icon">&#10038;</span>
+    </div>
+
+    <nav class="nav">
+      <a
+        routerLink="/employees"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-item"
+        (click)="closeSidebar()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="nav-icon">
+          <path
+            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="nav-label">Employee</span>
+      </a>
+    </nav>
+
+    <button type="button" class="logout-item" (click)="onLogout()">
+      <svg viewBox="0 0 24 24" fill="none" class="nav-icon">
+        <path
+          d="M16 17v-3H9v-4h7V7l5 5-5 5ZM14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9Z"
+          fill="currentColor"
+        />
+      </svg>
+      <span class="nav-label">Logout</span>
+    </button>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-toast-container></app-toast-container>
+</div>
