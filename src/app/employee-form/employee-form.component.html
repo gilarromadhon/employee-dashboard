@@ -35,8 +35,13 @@
 
         <div class="field">
           <label for="birthDate">Birth Date</label>
-          <input id="birthDate" type="date" formControlName="birthDate" />
-          <small class="error" *ngIf="submitted && f['birthDate'].invalid">Tanggal lahir wajib diisi.</small>
+          <input id="birthDate" type="date" formControlName="birthDate" [attr.max]="todayDateValue" />
+          <small class="error" *ngIf="submitted && f['birthDate'].errors?.['required']">
+            Tanggal lahir wajib diisi.
+          </small>
+          <small class="error" *ngIf="submitted && f['birthDate'].errors?.['futureDate']">
+            Tanggal lahir tidak boleh lebih dari hari ini.
+          </small>
         </div>
 
         <div class="field">

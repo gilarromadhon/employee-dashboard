@@ -1,6 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
 import { NotificationService } from '../services/notification.service';
@@ -16,6 +22,19 @@ function toDateInputValue(date: Date): string {
 function toDateTimeInputValue(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${toDateInputValue(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** Rejects a birth date that is later than today (no future birth dates allowed). */
+function birthDateNotInFutureValidator(control: AbstractControl): ValidationErrors | null {
+  if (!control.value) {
+    return null;
+  }
+
+  const inputDate = new Date(control.value);
+  const endOfToday = new Date();
+  endOfToday.setHours(23, 59, 59, 999);
+
+  return inputDate.getTime() > endOfToday.getTime() ? { futureDate: true } : null;
 }
 
 @Component({
@@ -43,12 +62,15 @@ export class EmployeeFormComponent implements OnInit {
   isEditMode = false;
   employeeId: number | null = null;
 
+  /** Today's date as 'yyyy-MM-dd', used as the <input type="date"> max attribute. */
+  todayDateValue = toDateInputValue(new Date());
+
   form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(3)]],
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    birthDate: ['', Validators.required],
+    birthDate: ['', [Validators.required, birthDateNotInFutureValidator]],
     basicSalary: [null as number | null, [Validators.required, Validators.min(0)]],
     status: ['Active', Validators.required],
     group: ['', Validators.required],
