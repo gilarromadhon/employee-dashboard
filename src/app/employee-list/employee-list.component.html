@@ -91,18 +91,24 @@
         />
       </div>
 
-      <select class="filter-select" [(ngModel)]="state.statusFilter" (ngModelChange)="onFiltersChange()">
-        <option value="">All Status</option>
-        <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
-      </select>
+      <app-searchable-select
+        class="status-filter"
+        [options]="statusOptions"
+        [allowClear]="true"
+        clearLabel="All Status"
+        placeholder="All Status"
+        searchPlaceholder="Search status..."
+        [(ngModel)]="state.statusFilter"
+        (ngModelChange)="onFiltersChange()"
+      ></app-searchable-select>
 
       <app-searchable-select
         class="group-filter"
         [options]="groupOptions"
         [allowClear]="true"
-        clearLabel="All Group"
-        placeholder="All Group"
-        searchPlaceholder="Search group..."
+        clearLabel="All Department"
+        placeholder="All Department"
+        searchPlaceholder="Search department..."
         [(ngModel)]="state.groupFilter"
         (ngModelChange)="onFiltersChange()"
       ></app-searchable-select>
@@ -114,6 +120,9 @@
           <tr>
             <th class="sortable" (click)="toggleSort('firstName')">
               Name <span class="sort-icon">{{ sortIcon('firstName') }}</span>
+            </th>
+            <th class="sortable" (click)="toggleSort('username')">
+              Username <span class="sort-icon">{{ sortIcon('username') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('email')">
               Email <span class="sort-icon">{{ sortIcon('email') }}</span>
@@ -138,6 +147,7 @@
             <td>
               <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
             </td>
+            <td>{{ emp.username }}</td>
             <td>{{ emp.email }}</td>
             <td>
               <span class="dept-dot" [ngClass]="statusClass(emp.group)"></span>

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-export type SortField = 'firstName' | 'email' | 'group' | 'basicSalary' | 'status' | 'description';
+export type SortField = 'firstName' | 'username' | 'email' | 'group' | 'basicSalary' | 'status' | 'description';
 export type SortDirection = 'asc' | 'desc';
 
 /**

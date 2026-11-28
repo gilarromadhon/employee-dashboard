@@ -90,9 +90,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
+.status-filter,
 .group-filter {
   width: 200px;
   flex-shrink: 0;
@@ -123,22 +124,6 @@
   font-size: 0.9rem;
   width: 100%;
   color: #111827;
-}
-
-.filter-select {
-  padding: 0.55rem 2.25rem 0.55rem 1rem;
-  border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background-color: #f9fafb;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.85rem center;
-  background-size: 14px;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  font-size: 0.85rem;
-  color: #374151;
 }
 
 .btn-add {
@@ -553,10 +538,7 @@ tbody tr:hover {
     text-align: center;
   }
 
-  .filter-select {
-    width: 100%;
-  }
-
+  .status-filter,
   .group-filter {
     width: 100%;
   }
