@@ -9,8 +9,8 @@
   <div class="login-form-side">
     <form class="login-form" (ngSubmit)="onSubmit()" novalidate>
       <h1>Sign In</h1>
-      <p class="subtitle">Masuk untuk mengelola data employee</p>
-      <p class="hint">Demo: username <strong>admin</strong> / password <strong>admin123</strong></p>
+      <p class="subtitle">Sign in to manage employee data</p>
+      <p class="hint">Demo account: username <strong>admin</strong> / password <strong>admin123</strong></p>
 
       <div class="field">
         <label for="username">Username</label>
@@ -18,7 +18,7 @@
           id="username"
           name="username"
           type="text"
-          placeholder="Masukkan username"
+          placeholder="Enter your username"
           [(ngModel)]="username"
           autocomplete="username"
         />
@@ -30,7 +30,7 @@
           id="password"
           name="password"
           type="password"
-          placeholder="Masukkan password"
+          placeholder="Enter your password"
           [(ngModel)]="password"
           autocomplete="current-password"
         />

@@ -1,0 +1,114 @@
+.searchable-select {
+  position: relative;
+  width: 100%;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #111827;
+  cursor: pointer;
+  text-align: left;
+}
+
+.searchable-select.open .select-trigger {
+  border-color: #111827;
+}
+
+.searchable-select.disabled .select-trigger {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.select-value.placeholder {
+  color: #9ca3af;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.searchable-select.open .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.search-icon {
+  width: 15px;
+  height: 15px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.search-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.option-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.option-item {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.option-item:hover {
+  background: #f3f4f6;
+}
+
+.option-item.selected {
+  background: #fff1ec;
+  color: #ff5a36;
+  font-weight: 600;
+}
+
+.option-empty {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}

@@ -7,11 +7,12 @@ import { EmployeeListStateService, SortField } from '../services/employee-list-s
 import { EmployeeService } from '../services/employee.service';
 import { NotificationService } from '../services/notification.service';
 import { RupiahPipe } from '../shared/pipes/rupiah.pipe';
+import { SearchableSelectComponent } from '../shared/searchable-select/searchable-select.component';
 
 @Component({
   selector: 'app-employee-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, RupiahPipe],
+  imports: [CommonModule, FormsModule, RouterLink, RupiahPipe, SearchableSelectComponent],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.css'
 })
@@ -178,7 +179,7 @@ export class EmployeeListComponent implements OnInit {
 
     const fullName = `${this.pendingDelete.firstName} ${this.pendingDelete.lastName}`;
     this.employeeService.delete(this.pendingDelete.id);
-    this.notificationService.danger(`Employee "${fullName}" berhasil dihapus.`);
+    this.notificationService.danger(`Employee "${fullName}" was successfully deleted.`);
     this.pendingDelete = null;
     this.refreshData();
 

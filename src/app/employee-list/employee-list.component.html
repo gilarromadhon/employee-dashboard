@@ -14,7 +14,7 @@
         </span>
       </div>
       <div class="stat-value">{{ stats.total }}</div>
-      <div class="stat-caption">Seluruh data employee</div>
+      <div class="stat-caption">All employee records</div>
     </div>
 
     <div class="stat-card">
@@ -30,7 +30,7 @@
         </span>
       </div>
       <div class="stat-value">{{ stats.active }}</div>
-      <div class="stat-caption">Status Active saat ini</div>
+      <div class="stat-caption">Currently active status</div>
     </div>
 
     <div class="stat-card">
@@ -46,7 +46,7 @@
         </span>
       </div>
       <div class="stat-value">{{ stats.totalDepartment }}</div>
-      <div class="stat-caption">Jumlah group / department</div>
+      <div class="stat-caption">Number of groups / departments</div>
     </div>
 
     <div class="stat-card">
@@ -62,7 +62,7 @@
         </span>
       </div>
       <div class="stat-value">{{ stats.avgTenureYears }} <span class="unit">years</span></div>
-      <div class="stat-caption">Rata-rata lama bergabung</div>
+      <div class="stat-caption">Average length of tenure</div>
     </div>
   </div>
 
@@ -70,7 +70,7 @@
   <div class="list-card">
     <div class="list-header">
       <h1 class="list-title">Employee List</h1>
-      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
+      <a routerLink="/employees/add" class="btn-add">+ Add Employee</a>
     </div>
 
     <div class="toolbar">
@@ -96,10 +96,16 @@
         <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
       </select>
 
-      <select class="filter-select" [(ngModel)]="state.groupFilter" (ngModelChange)="onFiltersChange()">
-        <option value="">All Department</option>
-        <option *ngFor="let g of groupOptions" [value]="g">{{ g }}</option>
-      </select>
+      <app-searchable-select
+        class="group-filter"
+        [options]="groupOptions"
+        [allowClear]="true"
+        clearLabel="All Department"
+        placeholder="All Department"
+        searchPlaceholder="Search department..."
+        [(ngModel)]="state.groupFilter"
+        (ngModelChange)="onFiltersChange()"
+      ></app-searchable-select>
     </div>
 
     <div class="table-wrapper">
@@ -107,7 +113,7 @@
         <thead>
           <tr>
             <th class="sortable" (click)="toggleSort('firstName')">
-              Nama <span class="sort-icon">{{ sortIcon('firstName') }}</span>
+              Name <span class="sort-icon">{{ sortIcon('firstName') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('email')">
               Email <span class="sort-icon">{{ sortIcon('email') }}</span>
@@ -124,7 +130,7 @@
             <th class="sortable" (click)="toggleSort('description')">
               Joining <span class="sort-icon">{{ sortIcon('description') }}</span>
             </th>
-            <th>Aksi</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -151,7 +157,7 @@
             </td>
           </tr>
           <tr *ngIf="pagedEmployees.length === 0">
-            <td colspan="7" class="empty-row">Tidak ada data ditemukan.</td>
+            <td colspan="7" class="empty-row">No data found.</td>
           </tr>
         </tbody>
       </table>
@@ -229,14 +235,14 @@
   <!-- Delete confirmation modal -->
   <div class="confirm-overlay" *ngIf="pendingDelete" (click)="cancelDelete()">
     <div class="confirm-box" (click)="$event.stopPropagation()">
-      <h3>Hapus Employee?</h3>
+      <h3>Delete Employee?</h3>
       <p>
-        Data <strong>{{ pendingDelete.firstName }} {{ pendingDelete.lastName }}</strong> akan dihapus
-        secara permanen. Tindakan ini tidak bisa dibatalkan.
+        <strong>{{ pendingDelete.firstName }} {{ pendingDelete.lastName }}</strong>'s data will be
+        permanently deleted. This action cannot be undone.
       </p>
       <div class="confirm-actions">
-        <button type="button" class="btn-secondary" (click)="cancelDelete()">Batal</button>
-        <button type="button" class="btn-delete" (click)="confirmDelete()">Ya, Hapus</button>
+        <button type="button" class="btn-secondary" (click)="cancelDelete()">Cancel</button>
+        <button type="button" class="btn-delete" (click)="confirmDelete()">Yes, Delete</button>
       </div>
     </div>
   </div>

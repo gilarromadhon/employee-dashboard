@@ -11,6 +11,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
 import { NotificationService } from '../services/notification.service';
 import { EmployeeService } from '../services/employee.service';
+import { SearchableSelectComponent } from '../shared/searchable-select/searchable-select.component';
 
 /** Formats a Date as 'yyyy-MM-dd' for an <input type="date">. */
 function toDateInputValue(date: Date): string {
@@ -55,7 +56,7 @@ function parseIdNumber(display: string): number {
 @Component({
   selector: 'app-employee-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, SearchableSelectComponent],
   templateUrl: './employee-form.component.html',
   styleUrl: './employee-form.component.css'
 })
@@ -202,13 +203,13 @@ export class EmployeeFormComponent implements OnInit {
     if (this.isEditMode && this.employeeId !== null) {
       const updated = this.employeeService.update(this.employeeId, payload);
       this.notificationService.warning(
-        `Data employee "${updated?.firstName} ${updated?.lastName}" berhasil diupdate.`
+        `Employee "${updated?.firstName} ${updated?.lastName}" was successfully updated.`
       );
       this.router.navigate(['/employees', this.employeeId]);
     } else {
       const created = this.employeeService.add(payload);
       this.notificationService.success(
-        `Employee "${created.firstName} ${created.lastName}" berhasil ditambahkan.`
+        `Employee "${created.firstName} ${created.lastName}" was successfully added.`
       );
       this.router.navigate(['/employees', created.id]);
     }

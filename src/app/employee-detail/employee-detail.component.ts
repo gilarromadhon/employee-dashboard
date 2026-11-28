@@ -52,7 +52,7 @@ export class EmployeeDetailComponent implements OnInit {
 
     const fullName = `${this.employee.firstName} ${this.employee.lastName}`;
     this.employeeService.delete(this.employee.id);
-    this.notificationService.danger(`Employee "${fullName}" berhasil dihapus.`);
+    this.notificationService.danger(`Employee "${fullName}" was successfully deleted.`);
     this.router.navigate(['/employees']);
   }
 }

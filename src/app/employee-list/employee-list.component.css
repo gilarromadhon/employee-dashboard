@@ -93,6 +93,11 @@
   margin-bottom: 0.75rem;
 }
 
+.group-filter {
+  width: 200px;
+  flex-shrink: 0;
+}
+
 .search-box {
   display: flex;
   align-items: center;
@@ -549,6 +554,10 @@ tbody tr:hover {
   }
 
   .filter-select {
+    width: 100%;
+  }
+
+  .group-filter {
     width: 100%;
   }
 

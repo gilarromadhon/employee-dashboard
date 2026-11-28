@@ -1,46 +1,46 @@
 <div class="page">
   <div class="card" *ngIf="!notFound; else notFoundTpl">
     <div class="card-header">
-      <h1>{{ isEditMode ? 'Edit Employee' : 'Tambah Employee' }}</h1>
-      <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
+      <h1>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+      <a routerLink="/employees" class="link-back">Back to list</a>
     </div>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="grid">
         <div class="field">
           <label for="username">Username</label>
-          <input id="username" type="text" formControlName="username" placeholder="mis. budi.santoso" />
+          <input id="username" type="text" formControlName="username" placeholder="e.g. budi.santoso" />
           <small class="error" *ngIf="submitted && f['username'].invalid">
-            Username wajib diisi (min. 3 karakter).
+            Username is required (min. 3 characters).
           </small>
         </div>
 
         <div class="field">
           <label for="firstName">First Name</label>
-          <input id="firstName" type="text" formControlName="firstName" placeholder="mis. Budi" />
-          <small class="error" *ngIf="submitted && f['firstName'].invalid">First name wajib diisi.</small>
+          <input id="firstName" type="text" formControlName="firstName" placeholder="e.g. Budi" />
+          <small class="error" *ngIf="submitted && f['firstName'].invalid">First name is required.</small>
         </div>
 
         <div class="field">
           <label for="lastName">Last Name</label>
-          <input id="lastName" type="text" formControlName="lastName" placeholder="mis. Santoso" />
-          <small class="error" *ngIf="submitted && f['lastName'].invalid">Last name wajib diisi.</small>
+          <input id="lastName" type="text" formControlName="lastName" placeholder="e.g. Santoso" />
+          <small class="error" *ngIf="submitted && f['lastName'].invalid">Last name is required.</small>
         </div>
 
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" type="email" formControlName="email" placeholder="nama@company.com" />
-          <small class="error" *ngIf="submitted && f['email'].invalid">Email tidak valid.</small>
+          <input id="email" type="email" formControlName="email" placeholder="name@company.com" />
+          <small class="error" *ngIf="submitted && f['email'].invalid">Invalid email address.</small>
         </div>
 
         <div class="field">
           <label for="birthDate">Birth Date</label>
           <input id="birthDate" type="date" formControlName="birthDate" [attr.max]="todayDateValue" />
           <small class="error" *ngIf="submitted && f['birthDate'].errors?.['required']">
-            Tanggal lahir wajib diisi.
+            Birth date is required.
           </small>
           <small class="error" *ngIf="submitted && f['birthDate'].errors?.['futureDate']">
-            Tanggal lahir tidak boleh lebih dari hari ini.
+            Birth date cannot be later than today.
           </small>
         </div>
 
@@ -58,7 +58,7 @@
               placeholder="0,00"
             />
           </div>
-          <small class="error" *ngIf="submitted && f['basicSalary'].invalid">Basic salary wajib diisi.</small>
+          <small class="error" *ngIf="submitted && f['basicSalary'].invalid">Basic salary is required.</small>
         </div>
 
         <div class="field">
@@ -70,24 +70,27 @@
 
         <div class="field">
           <label for="group">Group</label>
-          <select id="group" formControlName="group">
-            <option value="" disabled>Pilih group</option>
-            <option *ngFor="let g of groupOptions" [value]="g">{{ g }}</option>
-          </select>
-          <small class="error" *ngIf="submitted && f['group'].invalid">Group wajib dipilih.</small>
+          <app-searchable-select
+            inputId="group"
+            [options]="groupOptions"
+            placeholder="Select group"
+            searchPlaceholder="Search group..."
+            formControlName="group"
+          ></app-searchable-select>
+          <small class="error" *ngIf="submitted && f['group'].invalid">Group is required.</small>
         </div>
 
         <div class="field full-width">
           <label for="description">Description</label>
           <input id="description" type="datetime-local" formControlName="description" />
-          <small class="error" *ngIf="submitted && f['description'].invalid">Description wajib diisi.</small>
+          <small class="error" *ngIf="submitted && f['description'].invalid">Description is required.</small>
         </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-secondary" (click)="onCancel()">Batal</button>
+        <button type="button" class="btn-secondary" (click)="onCancel()">Cancel</button>
         <button type="submit" class="btn-primary">
-          {{ isEditMode ? 'Simpan Perubahan' : 'Simpan Employee' }}
+          {{ isEditMode ? 'Save Changes' : 'Save Employee' }}
         </button>
       </div>
     </form>
@@ -95,8 +98,8 @@
 
   <ng-template #notFoundTpl>
     <div class="card not-found">
-      <p>Employee tidak ditemukan.</p>
-      <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
+      <p>Employee not found.</p>
+      <a routerLink="/employees" class="link-back">Back to list</a>
     </div>
   </ng-template>
 </div>

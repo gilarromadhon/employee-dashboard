@@ -1,0 +1,53 @@
+<div class="searchable-select" [class.open]="isOpen" [class.disabled]="disabled">
+  <button
+    type="button"
+    class="select-trigger"
+    [attr.id]="inputId || null"
+    (click)="toggleOpen()"
+    [disabled]="disabled"
+  >
+    <span class="select-value" [class.placeholder]="!selectedValue">{{ displayLabel }}</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none">
+      <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div class="dropdown-panel" *ngIf="isOpen">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" class="search-icon">
+        <path
+          d="m21 21-4.3-4.3m1.8-5.2a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <input
+        type="text"
+        [placeholder]="searchPlaceholder"
+        [(ngModel)]="searchTerm"
+        (click)="$event.stopPropagation()"
+      />
+    </div>
+
+    <ul class="option-list">
+      <li
+        *ngIf="allowClear"
+        class="option-item"
+        [class.selected]="!selectedValue"
+        (click)="clearSelection($event)"
+      >
+        {{ clearLabel }}
+      </li>
+      <li
+        *ngFor="let option of filteredOptions"
+        class="option-item"
+        [class.selected]="option === selectedValue"
+        (click)="select(option)"
+      >
+        {{ option }}
+      </li>
+      <li *ngIf="filteredOptions.length === 0" class="option-empty">No matching options.</li>
+    </ul>
+  </div>
+</div>

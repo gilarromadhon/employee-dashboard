@@ -25,7 +25,7 @@ export class LoginComponent {
     this.errorMessage = '';
 
     if (!this.username || !this.password) {
-      this.errorMessage = 'Username dan password wajib diisi.';
+      this.errorMessage = 'Username and password are required.';
       return;
     }
 
@@ -34,7 +34,7 @@ export class LoginComponent {
     const success = this.authService.login(this.username, this.password);
 
     if (!success) {
-      this.errorMessage = 'Username atau password salah.';
+      this.errorMessage = 'Incorrect username or password.';
       return;
     }
 
