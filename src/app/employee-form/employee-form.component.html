@@ -1,7 +1,7 @@
 <div class="page">
-  <div class="card">
+  <div class="card" *ngIf="!notFound; else notFoundTpl">
     <div class="card-header">
-      <h1>Tambah Employee</h1>
+      <h1>{{ isEditMode ? 'Edit Employee' : 'Tambah Employee' }}</h1>
       <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
     </div>
 
@@ -70,8 +70,17 @@
 
       <div class="actions">
         <button type="button" class="btn-secondary" (click)="onCancel()">Batal</button>
-        <button type="submit" class="btn-primary">Simpan Employee</button>
+        <button type="submit" class="btn-primary">
+          {{ isEditMode ? 'Simpan Perubahan' : 'Simpan Employee' }}
+        </button>
       </div>
     </form>
   </div>
+
+  <ng-template #notFoundTpl>
+    <div class="card not-found">
+      <p>Employee tidak ditemukan.</p>
+      <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
+    </div>
+  </ng-template>
 </div>

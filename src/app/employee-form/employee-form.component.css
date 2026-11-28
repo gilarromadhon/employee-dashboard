@@ -113,6 +113,15 @@
   background: #f3f4f6;
 }
 
+.not-found {
+  text-align: center;
+  color: #6b7280;
+}
+
+.not-found p {
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;

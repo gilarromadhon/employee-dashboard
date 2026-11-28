@@ -1,8 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Employee } from '../models/employee.model';
+import { NotificationService } from '../services/notification.service';
 import { EmployeeService } from '../services/employee.service';
+
+/** Formats a Date as 'yyyy-MM-dd' for an <input type="date">. */
+function toDateInputValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Formats a Date as 'yyyy-MM-ddTHH:mm' for an <input type="datetime-local">. */
+function toDateTimeInputValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${toDateInputValue(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 
 @Component({
   selector: 'app-employee-form',
@@ -11,9 +25,12 @@ import { EmployeeService } from '../services/employee.service';
   templateUrl: './employee-form.component.html',
   styleUrl: './employee-form.component.css'
 })
-export class EmployeeFormComponent {
+export class EmployeeFormComponent implements OnInit {
   statusOptions = ['Active', 'Inactive', 'On Leave', 'Probation'];
   groupOptions = ['Finance', 'Human Resources', 'IT', 'Marketing', 'Operations', 'Sales', 'Legal', 'Procurement'];
+
+  isEditMode = false;
+  employeeId: number | null = null;
 
   form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(3)]],
@@ -28,15 +45,49 @@ export class EmployeeFormComponent {
   });
 
   submitted = false;
+  notFound = false;
 
   constructor(
     private fb: FormBuilder,
     private employeeService: EmployeeService,
-    private router: Router
+    private notificationService: NotificationService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
+
+  ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+
+    if (idParam) {
+      this.isEditMode = true;
+      this.employeeId = Number(idParam);
+      this.loadEmployee(this.employeeId);
+    }
+  }
 
   get f() {
     return this.form.controls;
+  }
+
+  private loadEmployee(id: number): void {
+    const employee = this.employeeService.getById(id);
+
+    if (!employee) {
+      this.notFound = true;
+      return;
+    }
+
+    this.form.patchValue({
+      username: employee.username,
+      firstName: employee.firstName,
+      lastName: employee.lastName,
+      email: employee.email,
+      birthDate: toDateInputValue(employee.birthDate),
+      basicSalary: employee.basicSalary,
+      status: employee.status,
+      group: employee.group,
+      description: toDateTimeInputValue(employee.description)
+    });
   }
 
   onSubmit(): void {
@@ -49,7 +100,7 @@ export class EmployeeFormComponent {
 
     const value = this.form.getRawValue();
 
-    const created = this.employeeService.add({
+    const payload: Omit<Employee, 'id'> = {
       username: value.username!,
       firstName: value.firstName!,
       lastName: value.lastName!,
@@ -59,12 +110,28 @@ export class EmployeeFormComponent {
       status: value.status!,
       group: value.group!,
       description: new Date(value.description!)
-    });
+    };
 
-    this.router.navigate(['/employees', created.id]);
+    if (this.isEditMode && this.employeeId !== null) {
+      const updated = this.employeeService.update(this.employeeId, payload);
+      this.notificationService.warning(
+        `Data employee "${updated?.firstName} ${updated?.lastName}" berhasil diupdate.`
+      );
+      this.router.navigate(['/employees', this.employeeId]);
+    } else {
+      const created = this.employeeService.add(payload);
+      this.notificationService.success(
+        `Employee "${created.firstName} ${created.lastName}" berhasil ditambahkan.`
+      );
+      this.router.navigate(['/employees', created.id]);
+    }
   }
 
   onCancel(): void {
-    this.router.navigate(['/employees']);
+    if (this.isEditMode && this.employeeId !== null) {
+      this.router.navigate(['/employees', this.employeeId]);
+    } else {
+      this.router.navigate(['/employees']);
+    }
   }
 }

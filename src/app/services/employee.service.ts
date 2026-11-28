@@ -102,6 +102,27 @@ export class EmployeeService {
     return newEmployee;
   }
 
+  /** Updates an existing employee in place. Returns the updated record, or undefined if not found. */
+  update(id: number, changes: Omit<Employee, 'id'>): Employee | undefined {
+    const index = this.employees.findIndex((e) => e.id === id);
+    if (index === -1) {
+      return undefined;
+    }
+    const updated: Employee = { id, ...changes };
+    this.employees[index] = updated;
+    return updated;
+  }
+
+  /** Removes an employee from the in-memory list. Returns true if a record was removed. */
+  delete(id: number): boolean {
+    const index = this.employees.findIndex((e) => e.id === id);
+    if (index === -1) {
+      return false;
+    }
+    this.employees.splice(index, 1);
+    return true;
+  }
+
   search(term: string): Employee[] {
     const lower = term.trim().toLowerCase();
     if (!lower) {
@@ -112,5 +133,36 @@ export class EmployeeService {
         .toLowerCase()
         .includes(lower)
     );
+  }
+
+  /** Distinct status values present in the dataset, for a filter dropdown. */
+  getStatusOptions(): string[] {
+    return Array.from(new Set(this.employees.map((e) => e.status))).sort();
+  }
+
+  /** Distinct group/department values present in the dataset, for a filter dropdown. */
+  getGroupOptions(): string[] {
+    return Array.from(new Set(this.employees.map((e) => e.group))).sort();
+  }
+
+  /** Summary numbers shown on the dashboard's stat cards. */
+  getStats() {
+    const total = this.employees.length;
+    const active = this.employees.filter((e) => e.status === 'Active').length;
+    const totalDepartment = new Set(this.employees.map((e) => e.group)).size;
+
+    const now = new Date();
+    const avgTenureYears =
+      this.employees.reduce((sum, e) => {
+        const years = (now.getTime() - e.description.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+        return sum + Math.max(years, 0);
+      }, 0) / (total || 1);
+
+    return {
+      total,
+      active,
+      totalDepartment,
+      avgTenureYears: Math.round(avgTenureYears * 10) / 10
+    };
   }
 }
