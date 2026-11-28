@@ -51,6 +51,22 @@
   background: #1f2937;
 }
 
+.btn-logout {
+  padding: 0.55rem 1rem;
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-logout:hover {
+  background: #f3f4f6;
+}
+
 .btn-detail {
   padding: 0.3rem 0.75rem;
   border: 1px solid #111827;

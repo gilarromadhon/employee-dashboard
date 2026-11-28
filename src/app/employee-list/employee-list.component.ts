@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
+import { AuthService } from '../services/auth.service';
 import { EmployeeService } from '../services/employee.service';
 
 @Component({
@@ -19,7 +20,11 @@ export class EmployeeListComponent implements OnInit {
   pageSize = 10;
   currentPage = 1;
 
-  constructor(private employeeService: EmployeeService) {}
+  constructor(
+    private employeeService: EmployeeService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.employees = this.employeeService.getAll();
@@ -46,5 +51,10 @@ export class EmployeeListComponent implements OnInit {
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
     }
+  }
+
+  onLogout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }

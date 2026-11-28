@@ -42,9 +42,18 @@
 }
 
 .subtitle {
-  margin: 0 0 2rem;
+  margin: 0 0 0.75rem;
   color: #6b7280;
   font-size: 0.9rem;
+}
+
+.hint {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #4b5563;
 }
 
 .field {
