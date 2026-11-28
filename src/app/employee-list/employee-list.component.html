@@ -1,10 +1,4 @@
 <div class="dashboard">
-  <!-- Tabs -->
-  <div class="tabs">
-    <span class="tab active">Employee List</span>
-    <span class="tab disabled" title="Belum tersedia pada skeleton ini">Organization Chart</span>
-  </div>
-
   <!-- Stat cards -->
   <div class="stat-grid">
     <div class="stat-card">
@@ -46,7 +40,10 @@
 
   <!-- List card -->
   <div class="list-card">
-    <h1 class="list-title">Employee List</h1>
+    <div class="list-header">
+      <h1 class="list-title">Employee List</h1>
+      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
+    </div>
 
     <div class="toolbar">
       <div class="search-box">
@@ -75,29 +72,16 @@
         <option value="">All Department</option>
         <option *ngFor="let g of groupOptions" [value]="g">{{ g }}</option>
       </select>
-
-      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
     </div>
 
-    <div class="sub-toolbar">
-      <p class="total-info">
-        Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
-      </p>
-
-      <label class="page-size">
-        Tampilkan
-        <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
-          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
-        </select>
-        per halaman
-      </label>
-    </div>
+    <p class="total-info">
+      Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
+    </p>
 
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th class="col-check"><input type="checkbox" /></th>
             <th class="sortable" (click)="toggleSort('firstName')">
               Nama <span class="sort-icon">{{ sortIcon('firstName') }}</span>
             </th>
@@ -121,7 +105,6 @@
         </thead>
         <tbody>
           <tr *ngFor="let emp of pagedEmployees">
-            <td class="col-check"><input type="checkbox" /></td>
             <td>
               <div class="name-cell">
                 <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
@@ -147,16 +130,78 @@
             </td>
           </tr>
           <tr *ngIf="pagedEmployees.length === 0">
-            <td colspan="8" class="empty-row">Tidak ada data ditemukan.</td>
+            <td colspan="7" class="empty-row">Tidak ada data ditemukan.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="pagination" *ngIf="totalPages > 1">
-      <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">&laquo; Prev</button>
-      <span>Halaman {{ currentPage }} / {{ totalPages }}</span>
-      <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next &raquo;</button>
+    <div class="pagination-bar">
+      <div class="pagination-info">
+        Showing page
+        <span class="page-badge">{{ currentPage }}</span>
+        of {{ totalPages }}
+      </div>
+
+      <div class="pagination-controls">
+        <button
+          type="button"
+          class="page-nav"
+          (click)="goToPage(1)"
+          [disabled]="currentPage === 1"
+          aria-label="First page"
+        >
+          &laquo;
+        </button>
+        <button
+          type="button"
+          class="page-nav"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+          aria-label="Previous page"
+        >
+          &lsaquo;
+        </button>
+
+        <ng-container *ngFor="let page of visiblePages">
+          <span *ngIf="page === '...'" class="page-ellipsis">...</span>
+          <button
+            *ngIf="page !== '...'"
+            type="button"
+            class="page-number"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        </ng-container>
+
+        <button
+          type="button"
+          class="page-nav"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+          aria-label="Next page"
+        >
+          &rsaquo;
+        </button>
+        <button
+          type="button"
+          class="page-nav"
+          (click)="goToPage(totalPages)"
+          [disabled]="currentPage === totalPages"
+          aria-label="Last page"
+        >
+          &raquo;
+        </button>
+      </div>
+
+      <label class="page-size">
+        Rows per page
+        <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </label>
     </div>
   </div>
 

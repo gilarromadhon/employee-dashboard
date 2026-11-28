@@ -3,31 +3,6 @@
   margin: 0 auto;
 }
 
-/* ---------- Tabs ---------- */
-.tabs {
-  display: flex;
-  gap: 1.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.tab {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #9ca3af;
-  padding-bottom: 0.5rem;
-  cursor: default;
-}
-
-.tab.active {
-  color: #ff5a36;
-  border-bottom: 2px solid #ff5a36;
-}
-
-.tab.disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
 /* ---------- Stat cards ---------- */
 .stat-grid {
   display: grid;
@@ -92,9 +67,18 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
 .list-title {
   font-size: 1.4rem;
-  margin: 0 0 1.25rem;
+  margin: 0;
 }
 
 .toolbar {
@@ -133,10 +117,17 @@
 }
 
 .filter-select {
-  padding: 0.55rem 1rem;
+  padding: 0.55rem 2.25rem 0.55rem 1rem;
   border-radius: 999px;
   border: 1px solid #e5e7eb;
-  background: #f9fafb;
+  background-color: #f9fafb;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   font-size: 0.85rem;
   color: #374151;
 }
@@ -150,43 +141,16 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  margin-left: auto;
 }
 
 .btn-add:hover {
   background: #1f2937;
 }
 
-.sub-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
 .total-info {
   color: #9ca3af;
   font-size: 0.8rem;
-  margin: 0;
-}
-
-.page-size {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  color: #6b7280;
-}
-
-.page-size select {
-  padding: 0.3rem 0.5rem;
-  border-radius: 6px;
-  border: 1px solid #e5e7eb;
-  background: #f9fafb;
-  font-size: 0.8rem;
-  color: #374151;
+  margin: 0 0 0.75rem;
 }
 
 /* ---------- Table ---------- */
@@ -237,10 +201,6 @@ tbody td {
 
 tbody tr:hover {
   background: #fafafa;
-}
-
-.col-check {
-  width: 36px;
 }
 
 .name-cell {
@@ -330,6 +290,14 @@ tbody tr:hover {
 
 .dept-dot.procurement {
   background: #eab308;
+}
+
+.dept-dot.product {
+  background: #14b8a6;
+}
+
+.dept-dot.customer-support {
+  background: #f43f5e;
 }
 
 .row-actions {
@@ -431,25 +399,134 @@ tbody tr:hover {
   background: #f3f4f6;
 }
 
-.pagination {
+/* ---------- Pagination bar (reference design) ---------- */
+.pagination-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.1rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
 }
 
-.pagination button {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid #d1d5db;
-  background: #fff;
-  border-radius: 6px;
+.pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #1f2937;
+  white-space: nowrap;
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.4rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.page-nav,
+.page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
   cursor: pointer;
 }
 
-.pagination button:disabled {
+.page-nav {
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+.page-nav:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.page-nav:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.page-number:hover {
+  background: #f3f4f6;
+}
+
+.page-number.active {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.page-ellipsis {
+  padding: 0 0.3rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.page-size {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: #1f2937;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.page-size select {
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+@media (max-width: 760px) {
+  .pagination-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+  }
+
+  .page-size {
+    justify-content: center;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -469,23 +546,22 @@ tbody tr:hover {
     border-radius: 12px;
   }
 
+  .list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .toolbar {
     flex-direction: column;
     align-items: stretch;
   }
 
   .btn-add {
-    margin-left: 0;
     text-align: center;
   }
 
   .filter-select {
     width: 100%;
-  }
-
-  .sub-toolbar {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .row-actions {

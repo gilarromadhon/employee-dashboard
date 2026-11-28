@@ -13,9 +13,22 @@ const LAST_NAMES = [
   'Gunawan', 'Haryanto', 'Mulyadi', 'Rahayu'
 ];
 
-const GROUPS = ['Finance', 'Human Resources', 'IT', 'Marketing', 'Operations', 'Sales', 'Legal', 'Procurement'];
+const GROUPS = [
+  'Finance',
+  'Human Resources',
+  'IT',
+  'Marketing',
+  'Operations',
+  'Sales',
+  'Legal',
+  'Procurement',
+  'Product',
+  'Customer Support'
+];
 
 const STATUSES = ['Active', 'Inactive', 'On Leave', 'Probation'];
+
+const STORAGE_KEY = 'employee-app.employees';
 
 /** Simple seeded pseudo-random generator so the dummy data is reproducible. */
 function mulberry32(seed: number): () => number {
@@ -77,12 +90,77 @@ function buildEmployees(count: number): Employee[] {
   return employees;
 }
 
+/** Converts an Employee (with Date objects) into a JSON-safe plain object. */
+function toStorable(employee: Employee): Record<string, unknown> {
+  return {
+    ...employee,
+    birthDate: employee.birthDate.toISOString(),
+    description: employee.description.toISOString()
+  };
+}
+
+/** Parses a plain object back from localStorage into an Employee (restoring Date objects). */
+function fromStorable(raw: Record<string, unknown>): Employee {
+  return {
+    id: Number(raw['id']),
+    username: String(raw['username']),
+    firstName: String(raw['firstName']),
+    lastName: String(raw['lastName']),
+    email: String(raw['email']),
+    birthDate: new Date(raw['birthDate'] as string),
+    basicSalary: Number(raw['basicSalary']),
+    status: String(raw['status']),
+    group: String(raw['group']),
+    description: new Date(raw['description'] as string)
+  };
+}
+
+function loadFromStorage(): Employee[] | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return null;
+    }
+    return parsed.map(fromStorable);
+  } catch {
+    // Corrupted or inaccessible storage: fall back to generating fresh dummy data.
+    return null;
+  }
+}
+
+function saveToStorage(employees: Employee[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees.map(toStorable)));
+  } catch {
+    // Storage unavailable (e.g. quota exceeded or disabled) — silently skip persistence.
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class EmployeeService {
-  /** 100 dummy employee records generated once when the service is created. */
-  private readonly employees: Employee[] = buildEmployees(100);
+  /**
+   * The working employee list. On first load this comes from localStorage if a
+   * previous session already saved data there; otherwise 100 fresh dummy records
+   * are generated and immediately persisted, so a page refresh never resets
+   * additions or deletions back to the original 100.
+   */
+  private readonly employees: Employee[] = loadFromStorage() ?? this.seedAndPersist();
+
+  private seedAndPersist(): Employee[] {
+    const seeded = buildEmployees(100);
+    saveToStorage(seeded);
+    return seeded;
+  }
+
+  private persist(): void {
+    saveToStorage(this.employees);
+  }
 
   getAll(): Employee[] {
     return this.employees;
@@ -92,17 +170,18 @@ export class EmployeeService {
     return this.employees.find((e) => e.id === id);
   }
 
-  /** Adds a new employee to the in-memory list and returns the created record. */
+  /** Adds a new employee, persists the change, and returns the created record. */
   add(employee: Omit<Employee, 'id'>): Employee {
     const nextId = this.employees.length
       ? Math.max(...this.employees.map((e) => e.id)) + 1
       : 1;
     const newEmployee: Employee = { id: nextId, ...employee };
     this.employees.unshift(newEmployee);
+    this.persist();
     return newEmployee;
   }
 
-  /** Updates an existing employee in place. Returns the updated record, or undefined if not found. */
+  /** Updates an existing employee in place and persists the change. */
   update(id: number, changes: Omit<Employee, 'id'>): Employee | undefined {
     const index = this.employees.findIndex((e) => e.id === id);
     if (index === -1) {
@@ -110,16 +189,18 @@ export class EmployeeService {
     }
     const updated: Employee = { id, ...changes };
     this.employees[index] = updated;
+    this.persist();
     return updated;
   }
 
-  /** Removes an employee from the in-memory list. Returns true if a record was removed. */
+  /** Removes an employee and persists the change. Returns true if a record was removed. */
   delete(id: number): boolean {
     const index = this.employees.findIndex((e) => e.id === id);
     if (index === -1) {
       return false;
     }
     this.employees.splice(index, 1);
+    this.persist();
     return true;
   }
 

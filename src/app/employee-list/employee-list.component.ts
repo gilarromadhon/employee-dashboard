@@ -137,6 +137,36 @@ export class EmployeeListComponent implements OnInit {
     }
   }
 
+  /**
+   * Builds the list of page numbers/ellipses to render, e.g.
+   * [1, 2, 3, '...', 8, 9, 10] — always showing the first page, the last
+   * page, and the current page with one neighbour on each side.
+   */
+  get visiblePages(): (number | '...')[] {
+    const total = this.totalPages;
+    const current = this.currentPage;
+
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+
+    const pages = new Set<number>([1, 2, 3, total - 2, total - 1, total, current - 1, current, current + 1]);
+    const sorted = Array.from(pages)
+      .filter((p) => p >= 1 && p <= total)
+      .sort((a, b) => a - b);
+
+    const result: (number | '...')[] = [];
+    let previous = 0;
+    for (const page of sorted) {
+      if (previous && page - previous > 1) {
+        result.push('...');
+      }
+      result.push(page);
+      previous = page;
+    }
+    return result;
+  }
+
   statusClass(status: string): string {
     return status.toLowerCase().replace(/\s+/g, '-');
   }

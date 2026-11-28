@@ -27,7 +27,18 @@ function toDateTimeInputValue(date: Date): string {
 })
 export class EmployeeFormComponent implements OnInit {
   statusOptions = ['Active', 'Inactive', 'On Leave', 'Probation'];
-  groupOptions = ['Finance', 'Human Resources', 'IT', 'Marketing', 'Operations', 'Sales', 'Legal', 'Procurement'];
+  groupOptions = [
+    'Finance',
+    'Human Resources',
+    'IT',
+    'Marketing',
+    'Operations',
+    'Sales',
+    'Legal',
+    'Procurement',
+    'Product',
+    'Customer Support'
+  ];
 
   isEditMode = false;
   employeeId: number | null = null;
