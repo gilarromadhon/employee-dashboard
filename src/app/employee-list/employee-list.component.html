@@ -118,6 +118,9 @@
       <table>
         <thead>
           <tr>
+            <th class="sortable" (click)="toggleSort('id')">
+              ID <span class="sort-icon">{{ sortIcon('id') }}</span>
+            </th>
             <th class="sortable" (click)="toggleSort('firstName')">
               Name <span class="sort-icon">{{ sortIcon('firstName') }}</span>
             </th>
@@ -144,6 +147,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let emp of pagedEmployees">
+            <td class="id-cell">{{ emp.id }}</td>
             <td>
               <span class="name">{{ emp.firstName }} {{ emp.lastName }}</span>
             </td>
@@ -167,7 +171,7 @@
             </td>
           </tr>
           <tr *ngIf="pagedEmployees.length === 0">
-            <td colspan="7" class="empty-row">No data found.</td>
+            <td colspan="8" class="empty-row">No data found.</td>
           </tr>
         </tbody>
       </table>

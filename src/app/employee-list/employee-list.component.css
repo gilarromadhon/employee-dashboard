@@ -195,6 +195,11 @@ tbody tr:hover {
   font-weight: 600;
 }
 
+.id-cell {
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
 .empty-row {
   text-align: center;
   color: #9ca3af;
