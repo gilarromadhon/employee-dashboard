@@ -44,6 +44,8 @@
 
     <div class="actions">
       <button type="button" class="btn-secondary" (click)="goBack()">Kembali</button>
+      <a [routerLink]="['/employees', employee.id, 'edit']" class="btn-edit">Edit</a>
+      <button type="button" class="btn-delete" (click)="requestDelete()">Delete</button>
     </div>
   </div>
 
@@ -53,4 +55,19 @@
       <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
     </div>
   </ng-template>
+
+  <!-- Delete confirmation modal -->
+  <div class="confirm-overlay" *ngIf="showDeleteConfirm" (click)="cancelDelete()">
+    <div class="confirm-box" (click)="$event.stopPropagation()">
+      <h3>Hapus Employee?</h3>
+      <p>
+        Data <strong>{{ employee?.firstName }} {{ employee?.lastName }}</strong> akan dihapus
+        secara permanen. Tindakan ini tidak bisa dibatalkan.
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary" (click)="cancelDelete()">Batal</button>
+        <button type="button" class="btn-delete" (click)="confirmDelete()">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
 </div>

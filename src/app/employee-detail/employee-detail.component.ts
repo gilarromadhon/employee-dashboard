@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
 import { EmployeeService } from '../services/employee.service';
+import { NotificationService } from '../services/notification.service';
 
 @Component({
   selector: 'app-employee-detail',
@@ -14,11 +15,13 @@ import { EmployeeService } from '../services/employee.service';
 export class EmployeeDetailComponent implements OnInit {
   employee: Employee | undefined;
   notFound = false;
+  showDeleteConfirm = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private employeeService: EmployeeService
+    private employeeService: EmployeeService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -30,6 +33,25 @@ export class EmployeeDetailComponent implements OnInit {
   }
 
   goBack(): void {
+    this.router.navigate(['/employees']);
+  }
+
+  requestDelete(): void {
+    this.showDeleteConfirm = true;
+  }
+
+  cancelDelete(): void {
+    this.showDeleteConfirm = false;
+  }
+
+  confirmDelete(): void {
+    if (!this.employee) {
+      return;
+    }
+
+    const fullName = `${this.employee.firstName} ${this.employee.lastName}`;
+    this.employeeService.delete(this.employee.id);
+    this.notificationService.danger(`Employee "${fullName}" berhasil dihapus.`);
     this.router.navigate(['/employees']);
   }
 }
