@@ -12,5 +12,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./employee-list/employee-list.component').then((m) => m.EmployeeListComponent)
   },
+  {
+    path: 'employees/add',
+    loadComponent: () =>
+      import('./employee-form/employee-form.component').then((m) => m.EmployeeFormComponent)
+  },
+  {
+    path: 'employees/:id',
+    loadComponent: () =>
+      import('./employee-detail/employee-detail.component').then((m) => m.EmployeeDetailComponent)
+  },
   { path: '**', redirectTo: 'login' }
 ];

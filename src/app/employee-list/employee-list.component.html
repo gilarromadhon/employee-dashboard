@@ -1,13 +1,16 @@
 <div class="container">
   <div class="header">
     <h1>Employee Data</h1>
-    <input
-      type="text"
-      class="search-box"
-      placeholder="Cari nama, username, email, atau group..."
-      [(ngModel)]="searchTerm"
-      (ngModelChange)="onSearchChange()"
-    />
+    <div class="header-actions">
+      <input
+        type="text"
+        class="search-box"
+        placeholder="Cari nama, username, email, atau group..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+      />
+      <a routerLink="/employees/add" class="btn-add">+ Tambah Employee</a>
+    </div>
   </div>
 
   <p class="total-info">
@@ -27,6 +30,7 @@
           <th>Status</th>
           <th>Group</th>
           <th>Description</th>
+          <th>Aksi</th>
         </tr>
       </thead>
       <tbody>
@@ -44,9 +48,12 @@
           </td>
           <td>{{ emp.group }}</td>
           <td>{{ emp.description | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <a [routerLink]="['/employees', emp.id]" class="btn-detail">Detail</a>
+          </td>
         </tr>
         <tr *ngIf="pagedEmployees.length === 0">
-          <td colspan="9" class="empty-row">Tidak ada data ditemukan.</td>
+          <td colspan="10" class="empty-row">Tidak ada data ditemukan.</td>
         </tr>
       </tbody>
     </table>

@@ -1,0 +1,56 @@
+<div class="page">
+  <div class="card" *ngIf="employee; else notFoundTpl">
+    <div class="card-header">
+      <h1>Detail Employee</h1>
+      <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">{{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}</div>
+      <div>
+        <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+        <span class="badge" [ngClass]="employee.status.toLowerCase().replace(' ', '-')">
+          {{ employee.status }}
+        </span>
+      </div>
+    </div>
+
+    <dl class="detail-grid">
+      <div class="detail-item">
+        <dt>Username</dt>
+        <dd>{{ employee.username }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Email</dt>
+        <dd>{{ employee.email }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Birth Date</dt>
+        <dd>{{ employee.birthDate | date: 'dd MMMM yyyy' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Basic Salary</dt>
+        <dd>{{ employee.basicSalary | number: '1.2-2' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Group</dt>
+        <dd>{{ employee.group }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Description</dt>
+        <dd>{{ employee.description | date: 'dd MMMM yyyy, HH:mm' }}</dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="goBack()">Kembali</button>
+    </div>
+  </div>
+
+  <ng-template #notFoundTpl>
+    <div class="card not-found">
+      <p>Employee tidak ditemukan.</p>
+      <a routerLink="/employees" class="link-back">&laquo; Kembali ke list</a>
+    </div>
+  </ng-template>
+</div>

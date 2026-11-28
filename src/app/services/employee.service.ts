@@ -92,6 +92,16 @@ export class EmployeeService {
     return this.employees.find((e) => e.id === id);
   }
 
+  /** Adds a new employee to the in-memory list and returns the created record. */
+  add(employee: Omit<Employee, 'id'>): Employee {
+    const nextId = this.employees.length
+      ? Math.max(...this.employees.map((e) => e.id)) + 1
+      : 1;
+    const newEmployee: Employee = { id: nextId, ...employee };
+    this.employees.unshift(newEmployee);
+    return newEmployee;
+  }
+
   search(term: string): Employee[] {
     const lower = term.trim().toLowerCase();
     if (!lower) {
