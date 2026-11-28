@@ -2,14 +2,13 @@
   <div class="card" *ngIf="!notFound; else notFoundTpl">
     <div class="card-header">
       <h1>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
-      <a routerLink="/employees" class="link-back">Back to list</a>
     </div>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="grid">
         <div class="field">
           <label for="username">Username</label>
-          <input id="username" type="text" formControlName="username" placeholder="e.g. budi.santoso" />
+          <input id="username" type="text" formControlName="username" placeholder="username" />
           <small class="error" *ngIf="submitted && f['username'].invalid">
             Username is required (min. 3 characters).
           </small>
@@ -17,19 +16,19 @@
 
         <div class="field">
           <label for="firstName">First Name</label>
-          <input id="firstName" type="text" formControlName="firstName" placeholder="e.g. Budi" />
+          <input id="firstName" type="text" formControlName="firstName" placeholder="first name" />
           <small class="error" *ngIf="submitted && f['firstName'].invalid">First name is required.</small>
         </div>
 
         <div class="field">
           <label for="lastName">Last Name</label>
-          <input id="lastName" type="text" formControlName="lastName" placeholder="e.g. Santoso" />
+          <input id="lastName" type="text" formControlName="lastName" placeholder="last name" />
           <small class="error" *ngIf="submitted && f['lastName'].invalid">Last name is required.</small>
         </div>
 
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" type="email" formControlName="email" placeholder="name@company.com" />
+          <input id="email" type="email" formControlName="email" placeholder="name@email.com" />
           <small class="error" *ngIf="submitted && f['email'].invalid">Invalid email address.</small>
         </div>
 
@@ -90,7 +89,7 @@
       <div class="actions">
         <button type="button" class="btn-secondary" (click)="onCancel()">Cancel</button>
         <button type="submit" class="btn-primary">
-          {{ isEditMode ? 'Save Changes' : 'Save Employee' }}
+          Save
         </button>
       </div>
     </form>

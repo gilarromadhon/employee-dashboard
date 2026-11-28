@@ -100,9 +100,9 @@
         class="group-filter"
         [options]="groupOptions"
         [allowClear]="true"
-        clearLabel="All Department"
-        placeholder="All Department"
-        searchPlaceholder="Search department..."
+        clearLabel="All Group"
+        placeholder="All Group"
+        searchPlaceholder="Search group..."
         [(ngModel)]="state.groupFilter"
         (ngModelChange)="onFiltersChange()"
       ></app-searchable-select>
@@ -119,7 +119,7 @@
               Email <span class="sort-icon">{{ sortIcon('email') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('group')">
-              Department <span class="sort-icon">{{ sortIcon('group') }}</span>
+              Group <span class="sort-icon">{{ sortIcon('group') }}</span>
             </th>
             <th class="sortable" (click)="toggleSort('basicSalary')">
               Basic Salary <span class="sort-icon">{{ sortIcon('basicSalary') }}</span>

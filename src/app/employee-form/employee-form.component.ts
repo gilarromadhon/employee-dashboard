@@ -216,10 +216,6 @@ export class EmployeeFormComponent implements OnInit {
   }
 
   onCancel(): void {
-    if (this.isEditMode && this.employeeId !== null) {
-      this.router.navigate(['/employees', this.employeeId]);
-    } else {
-      this.router.navigate(['/employees']);
-    }
+    this.router.navigate(['/employees']);
   }
 }

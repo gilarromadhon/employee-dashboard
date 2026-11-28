@@ -2,7 +2,6 @@
   <div class="card" *ngIf="employee; else notFoundTpl">
     <div class="card-header">
       <h1>Employee Detail</h1>
-      <a routerLink="/employees" class="link-back">Back to list</a>
     </div>
 
     <div class="profile">
@@ -43,9 +42,7 @@
     </dl>
 
     <div class="actions">
-      <button type="button" class="btn-secondary" (click)="goBack()">Back</button>
-      <a [routerLink]="['/employees', employee.id, 'edit']" class="btn-edit">Edit</a>
-      <button type="button" class="btn-delete" (click)="requestDelete()">Delete</button>
+      <button type="button" class="btn-secondary" (click)="goBack()">Ok</button>
     </div>
   </div>
 
