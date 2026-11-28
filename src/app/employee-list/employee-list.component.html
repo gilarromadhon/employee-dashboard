@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="header">
+    <h1>Employee Data</h1>
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Cari nama, username, email, atau group..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+    />
+  </div>
+
+  <p class="total-info">
+    Menampilkan {{ pagedEmployees.length }} dari {{ filteredEmployees.length }} employee
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Nama Lengkap</th>
+          <th>Email</th>
+          <th>Tanggal Lahir</th>
+          <th>Basic Salary</th>
+          <th>Status</th>
+          <th>Group</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of pagedEmployees">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.username }}</td>
+          <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.birthDate | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ emp.basicSalary | number: '1.2-2' }}</td>
+          <td>
+            <span class="badge" [ngClass]="emp.status.toLowerCase().replace(' ', '-')">
+              {{ emp.status }}
+            </span>
+          </td>
+          <td>{{ emp.group }}</td>
+          <td>{{ emp.description | date: 'dd/MM/yyyy HH:mm' }}</td>
+        </tr>
+        <tr *ngIf="pagedEmployees.length === 0">
+          <td colspan="9" class="empty-row">Tidak ada data ditemukan.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">&laquo; Prev</button>
+    <span>Halaman {{ currentPage }} / {{ totalPages }}</span>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next &raquo;</button>
+  </div>
+</div>
