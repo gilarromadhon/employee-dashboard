@@ -1,0 +1,43 @@
+<div class="login-page">
+  <div class="login-image">
+    <img
+      src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80"
+      alt="Login illustration"
+    />
+  </div>
+
+  <div class="login-form-side">
+    <form class="login-form" (ngSubmit)="onSubmit()" novalidate>
+      <h1>Sign In</h1>
+      <p class="subtitle">Masuk untuk mengelola data employee</p>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Masukkan username"
+          [(ngModel)]="username"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Masukkan password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+  </div>
+</div>
