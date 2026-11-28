@@ -46,7 +46,18 @@
 
         <div class="field">
           <label for="basicSalary">Basic Salary</label>
-          <input id="basicSalary" type="number" step="0.01" formControlName="basicSalary" placeholder="mis. 8000000" />
+          <div class="currency-input">
+            <span class="currency-prefix">Rp</span>
+            <input
+              id="basicSalary"
+              type="text"
+              inputmode="decimal"
+              [value]="salaryDisplay"
+              (input)="onSalaryInput($event)"
+              (blur)="onSalaryBlur()"
+              placeholder="0,00"
+            />
+          </div>
           <small class="error" *ngIf="submitted && f['basicSalary'].invalid">Basic salary wajib diisi.</small>
         </div>
 

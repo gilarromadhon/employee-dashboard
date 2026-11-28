@@ -37,6 +37,21 @@ function birthDateNotInFutureValidator(control: AbstractControl): ValidationErro
   return inputDate.getTime() > endOfToday.getTime() ? { futureDate: true } : null;
 }
 
+/** Formats a plain number as "8.000.000,00" (Indonesian thousands/decimal separators, no "Rp" prefix). */
+function formatIdNumber(value: number): string {
+  const fixed = value.toFixed(2);
+  const [integerPart, decimalPart] = fixed.split('.');
+  const withThousands = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${withThousands},${decimalPart}`;
+}
+
+/** Parses an "8.000.000,00"-style string back into a plain number. */
+function parseIdNumber(display: string): number {
+  const normalized = display.replace(/\./g, '').replace(',', '.');
+  const parsed = parseFloat(normalized);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 @Component({
   selector: 'app-employee-form',
   standalone: true,
@@ -64,6 +79,9 @@ export class EmployeeFormComponent implements OnInit {
 
   /** Today's date as 'yyyy-MM-dd', used as the <input type="date"> max attribute. */
   todayDateValue = toDateInputValue(new Date());
+
+  /** Formatted display text for the Basic Salary field, e.g. "8.000.000,00". */
+  salaryDisplay = '';
 
   form = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(3)]],
@@ -121,6 +139,42 @@ export class EmployeeFormComponent implements OnInit {
       group: employee.group,
       description: toDateTimeInputValue(employee.description)
     });
+
+    this.salaryDisplay = formatIdNumber(employee.basicSalary);
+  }
+
+  /** Live-formats the Basic Salary field as the user types (thousands separator + decimal comma). */
+  onSalaryInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    let raw = input.value.replace(/[^\d,]/g, '');
+
+    // Only keep the first comma typed (decimal separator).
+    const firstComma = raw.indexOf(',');
+    if (firstComma !== -1) {
+      raw = raw.slice(0, firstComma + 1) + raw.slice(firstComma + 1).replace(/,/g, '');
+    }
+
+    const [integerRaw, decimalRaw] = raw.split(',');
+    const integerFormatted = (integerRaw || '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const formatted = decimalRaw !== undefined ? `${integerFormatted},${decimalRaw}` : integerFormatted;
+
+    this.salaryDisplay = formatted;
+    input.value = formatted;
+
+    if (!formatted) {
+      this.form.get('basicSalary')?.setValue(null);
+      return;
+    }
+
+    this.form.get('basicSalary')?.setValue(parseIdNumber(formatted));
+  }
+
+  /** Normalizes the display (e.g. pads to 2 decimals) once the user leaves the field. */
+  onSalaryBlur(): void {
+    const current = this.form.get('basicSalary')?.value;
+    if (typeof current === 'number' && !Number.isNaN(current)) {
+      this.salaryDisplay = formatIdNumber(current);
+    }
   }
 
   onSubmit(): void {

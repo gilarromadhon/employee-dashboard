@@ -65,6 +65,39 @@
   font-family: inherit;
 }
 
+.currency-input {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.currency-input:focus-within {
+  border-color: #111827;
+}
+
+.currency-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 0.65rem;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-right: 1px solid #d1d5db;
+}
+
+.currency-input input {
+  flex: 1;
+  border: none;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  min-width: 0;
+}
+
 .field select {
   padding-right: 2.25rem;
   background-color: #fff;

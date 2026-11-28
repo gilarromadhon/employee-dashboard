@@ -4,7 +4,14 @@
     <div class="stat-card">
       <div class="stat-head">
         <span>Total Employee</span>
-        <span class="info-icon">i</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
       </div>
       <div class="stat-value">{{ stats.total }}</div>
       <div class="stat-caption">Seluruh data employee</div>
@@ -13,7 +20,14 @@
     <div class="stat-card">
       <div class="stat-head">
         <span>Active Employee</span>
-        <span class="info-icon">i</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.87 0-7 1.68-7 4.5V20h9.5l-2-2H7v-.5c0-1.38 2.5-2.5 5-2.5.7 0 1.37.08 1.97.24l1.5-1.5A10.8 10.8 0 0 0 12 14Zm8.59-1.59L16 16.99l-1.59-1.58L13 16.83 16 19.83l6-6-1.41-1.42Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
       </div>
       <div class="stat-value">{{ stats.active }}</div>
       <div class="stat-caption">Status Active saat ini</div>
@@ -22,7 +36,14 @@
     <div class="stat-card">
       <div class="stat-head">
         <span>Total Department</span>
-        <span class="info-icon">i</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M10 4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2Zm0 2v1h0V6Zm-5 3v9h14V9H5Zm2 2h2v2H7v-2Zm4 0h2v2h-2v-2Zm4 0h2v2h-2v-2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
       </div>
       <div class="stat-value">{{ stats.totalDepartment }}</div>
       <div class="stat-caption">Jumlah group / department</div>
@@ -31,7 +52,14 @@
     <div class="stat-card">
       <div class="stat-head">
         <span>Average Tenure</span>
-        <span class="info-icon">i</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-.75 3v5.5l4.5 2.7.75-1.25-3.75-2.25V7h-1.5Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
       </div>
       <div class="stat-value">{{ stats.avgTenureYears }} <span class="unit">years</span></div>
       <div class="stat-caption">Rata-rata lama bergabung</div>
@@ -58,17 +86,17 @@
         <input
           type="text"
           placeholder="Search"
-          [(ngModel)]="searchTerm"
+          [(ngModel)]="state.searchTerm"
           (ngModelChange)="onFiltersChange()"
         />
       </div>
 
-      <select class="filter-select" [(ngModel)]="statusFilter" (ngModelChange)="onFiltersChange()">
+      <select class="filter-select" [(ngModel)]="state.statusFilter" (ngModelChange)="onFiltersChange()">
         <option value="">All Status</option>
         <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
       </select>
 
-      <select class="filter-select" [(ngModel)]="groupFilter" (ngModelChange)="onFiltersChange()">
+      <select class="filter-select" [(ngModel)]="state.groupFilter" (ngModelChange)="onFiltersChange()">
         <option value="">All Department</option>
         <option *ngFor="let g of groupOptions" [value]="g">{{ g }}</option>
       </select>
@@ -132,7 +160,7 @@
     <div class="pagination-bar">
       <div class="pagination-info">
         Showing page
-        <span class="page-badge">{{ currentPage }}</span>
+        <span class="page-badge">{{ state.currentPage }}</span>
         of {{ totalPages }}
       </div>
 
@@ -141,7 +169,7 @@
           type="button"
           class="page-nav"
           (click)="goToPage(1)"
-          [disabled]="currentPage === 1"
+          [disabled]="state.currentPage === 1"
           aria-label="First page"
         >
           &laquo;
@@ -149,8 +177,8 @@
         <button
           type="button"
           class="page-nav"
-          (click)="goToPage(currentPage - 1)"
-          [disabled]="currentPage === 1"
+          (click)="goToPage(state.currentPage - 1)"
+          [disabled]="state.currentPage === 1"
           aria-label="Previous page"
         >
           &lsaquo;
@@ -162,7 +190,7 @@
             *ngIf="page !== '...'"
             type="button"
             class="page-number"
-            [class.active]="page === currentPage"
+            [class.active]="page === state.currentPage"
             (click)="goToPage(page)"
           >
             {{ page }}
@@ -172,8 +200,8 @@
         <button
           type="button"
           class="page-nav"
-          (click)="goToPage(currentPage + 1)"
-          [disabled]="currentPage === totalPages"
+          (click)="goToPage(state.currentPage + 1)"
+          [disabled]="state.currentPage === totalPages"
           aria-label="Next page"
         >
           &rsaquo;
@@ -182,7 +210,7 @@
           type="button"
           class="page-nav"
           (click)="goToPage(totalPages)"
-          [disabled]="currentPage === totalPages"
+          [disabled]="state.currentPage === totalPages"
           aria-label="Last page"
         >
           &raquo;
@@ -191,7 +219,7 @@
 
       <label class="page-size">
         Rows per page
-        <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+        <select [(ngModel)]="state.pageSize" (ngModelChange)="onPageSizeChange()">
           <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
         </select>
       </label>

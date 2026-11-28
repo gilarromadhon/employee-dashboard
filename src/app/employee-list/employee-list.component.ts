@@ -3,12 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Employee } from '../models/employee.model';
+import { EmployeeListStateService, SortField } from '../services/employee-list-state.service';
 import { EmployeeService } from '../services/employee.service';
 import { NotificationService } from '../services/notification.service';
 import { RupiahPipe } from '../shared/pipes/rupiah.pipe';
-
-type SortField = 'firstName' | 'email' | 'group' | 'basicSalary' | 'status' | 'description';
-type SortDirection = 'asc' | 'desc';
 
 @Component({
   selector: 'app-employee-list',
@@ -24,25 +22,18 @@ export class EmployeeListComponent implements OnInit {
   pageSizeOptions = [10, 25, 50, 100];
   stats = { total: 0, active: 0, totalDepartment: 0, avgTenureYears: 0 };
 
-  // Filtering (supports several parameters at once: text + status + group)
-  searchTerm = '';
-  statusFilter = '';
-  groupFilter = '';
-
-  // Sorting
-  sortField: SortField | null = null;
-  sortDirection: SortDirection = 'asc';
-
-  // Pagination
-  pageSize = 10;
-  currentPage = 1;
-
-  // Delete confirmation state
+  // Delete confirmation state (local — no need to persist this across navigation)
   pendingDelete: Employee | null = null;
 
   constructor(
     private employeeService: EmployeeService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    /**
+     * Public and injected as a singleton: search term, filters, sort column,
+     * page size, and current page all live here instead of on this
+     * component, so they survive navigating to detail/edit/add and back.
+     */
+    public state: EmployeeListStateService
   ) {}
 
   ngOnInit(): void {
@@ -57,19 +48,19 @@ export class EmployeeListComponent implements OnInit {
   }
 
   get filteredEmployees(): Employee[] {
-    let result = this.employeeService.search(this.searchTerm);
+    let result = this.employeeService.search(this.state.searchTerm);
 
-    if (this.statusFilter) {
-      result = result.filter((e) => e.status === this.statusFilter);
+    if (this.state.statusFilter) {
+      result = result.filter((e) => e.status === this.state.statusFilter);
     }
 
-    if (this.groupFilter) {
-      result = result.filter((e) => e.group === this.groupFilter);
+    if (this.state.groupFilter) {
+      result = result.filter((e) => e.group === this.state.groupFilter);
     }
 
-    if (this.sortField) {
-      const field = this.sortField;
-      const direction = this.sortDirection === 'asc' ? 1 : -1;
+    if (this.state.sortField) {
+      const field = this.state.sortField;
+      const direction = this.state.sortDirection === 'asc' ? 1 : -1;
 
       result = [...result].sort((a, b) => {
         const valA = this.getSortValue(a, field);
@@ -99,42 +90,42 @@ export class EmployeeListComponent implements OnInit {
   }
 
   get totalPages(): number {
-    return Math.max(1, Math.ceil(this.filteredEmployees.length / this.pageSize));
+    return Math.max(1, Math.ceil(this.filteredEmployees.length / this.state.pageSize));
   }
 
   get pagedEmployees(): Employee[] {
-    const start = (this.currentPage - 1) * this.pageSize;
-    return this.filteredEmployees.slice(start, start + this.pageSize);
+    const start = (this.state.currentPage - 1) * this.state.pageSize;
+    return this.filteredEmployees.slice(start, start + this.state.pageSize);
   }
 
   onFiltersChange(): void {
-    this.currentPage = 1;
+    this.state.currentPage = 1;
   }
 
   onPageSizeChange(): void {
-    this.currentPage = 1;
+    this.state.currentPage = 1;
   }
 
   toggleSort(field: SortField): void {
-    if (this.sortField === field) {
-      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    if (this.state.sortField === field) {
+      this.state.sortDirection = this.state.sortDirection === 'asc' ? 'desc' : 'asc';
     } else {
-      this.sortField = field;
-      this.sortDirection = 'asc';
+      this.state.sortField = field;
+      this.state.sortDirection = 'asc';
     }
-    this.currentPage = 1;
+    this.state.currentPage = 1;
   }
 
   sortIcon(field: SortField): string {
-    if (this.sortField !== field) {
+    if (this.state.sortField !== field) {
       return '↕';
     }
-    return this.sortDirection === 'asc' ? '↑' : '↓';
+    return this.state.sortDirection === 'asc' ? '↑' : '↓';
   }
 
   goToPage(page: number): void {
     if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
+      this.state.currentPage = page;
     }
   }
 
@@ -145,7 +136,7 @@ export class EmployeeListComponent implements OnInit {
    */
   get visiblePages(): (number | '...')[] {
     const total = this.totalPages;
-    const current = this.currentPage;
+    const current = this.state.currentPage;
 
     if (total <= 7) {
       return Array.from({ length: total }, (_, i) => i + 1);
@@ -192,8 +183,8 @@ export class EmployeeListComponent implements OnInit {
     this.refreshData();
 
     // Keep the current page in range in case the last item on the page was removed.
-    if (this.currentPage > this.totalPages) {
-      this.currentPage = this.totalPages;
+    if (this.state.currentPage > this.totalPages) {
+      this.state.currentPage = this.totalPages;
     }
   }
 }
